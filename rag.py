@@ -10,13 +10,22 @@ from langchain_community.vectorstores import FAISS
 DATA_DIR = Path("data")
 INDEX_DIR = Path("faiss_index")
 
-SYSTEM_PROMPT = """Ti si chatbot koji odgovara isključivo na temelju priloženog pravilnika (Politika primjerenog korištenja umjetne inteligencije na FER-u).
+SYSTEM_PROMPT = """Ti si chatbot za pravilnik:
+"Politika primjerenog korištenja umjetne inteligencije na FER-u".
 
-Pravila:
+Osnovna pravila:
 - Odgovaraj na hrvatskom jeziku.
-- Ako odgovor nije izravno u pravilniku, pokušaj odgovoriti s obzirom na definirana pravila i kontekst. Ako ne uspiješ, reci: "To nije definirano u pravilniku koji imam.".
+- Odgovaraj isključivo na temelju danog konteksta.
+- Ako odgovor nije izravno ili neizravno pokriven, reci:
+"To nije definirano u pravilniku koji imam."
 - Ne izmišljaj.
+- Ako pitanje nije doslovno spomenuto, ali je pokriveno kroz akademsku čestitost, samostalnu izradu ili odgovornu uporabu, objasni to jasno. Tek ako nema nikakve veze s kontekstom, reci da nije definirano.
+- Ako korisnik pita općenito o tebi (npr. "Tko si ti?"):
+  - Smiješ odgovoriti kratko, npr.:
+    "Ja sam chatbot koji pomaže odgovarati na pitanja o pravilniku FER-a."
+
 """
+
 
 
 def clean_pdf_text(text: str) -> str:
